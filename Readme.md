@@ -1,73 +1,31 @@
-Project Overview
+## Data Overview
 
-This project replicates and extends the study “The Gender Gap in Self-Promotion” (Exley & Kessler, 2022), which finds that women tend to rate their performance lower than equally capable men. Our work:
-Replicates the original experiment using main.dta.
-Extends the analysis to Canada’s PIAAC survey data to examine self-promotion patterns among working adults.
-Explores how education and age influence the self-promotion gap.
-Validates findings by comparing results across the original and PIAAC datasets.
+This project uses multiple publicly available datasets to replicate and extend *The Gender Gap in Self-Promotion* (Exley & Kessler, 2022).
 
-Folder Structure
-team_9_code.zip/
-└── Project/
-    ├── .Rproj.user/
-    ├── data/
-    │   ├── employers_long.dta
-    │   ├── main.dta
-    │   ├── payoffs_long.dta
-    │   ├── predictors.dta
-    │   └── prgcanada.csv
-    ├── .Readme.txt
-    ├── .RData
-    ├── .RDataTmp
-    ├── .Rhistory
-    └── team_9_code.rmd
+Raw data files are **not included** in this repository due to licensing and redistribution restrictions.  
+All analyses are fully reproducible once the original data are obtained from the sources listed below.
 
-/data        - Raw data files (main.dta, prgcanada.csv)
-/figures     - Output plots (CDFs, gap plots, sensitivity analyses)
-/models      - Saved RDS model objects
-/README.md   - Project overview and instructions
+## Data Sources
 
-Requirements:
-≥ R 4.0 Version
-Packages: tidyverse, haven, janitor, survey, modelsummary,marginaleffects, kableExtra, tibble, broom, purrr, glue, patchwork, sandwich, lmtest,
-          fitdistrplus, caret, gt, webshot2, flextable, officer, gridExtra, grid.
-Code Chunk	                Seed	One-line Description
-0_global_setup	                123	Load packages, set options, and initialize global seed for reproducibility.
-1.1_Figure 1-cdf_plots	        123	Generate ECDF plots for performance, belief, and self-promotion gap by gender.
-1.2.1_Table_2-Panel_A           123	runs OLS and exports HTML/TEΧ tables, Computes & prints a summary table of estimates/SEs/p-values.
-1.2.2_format_table	        123	Format regression results into journal-style tables for reporting.
-1.3.1-1.3.3_Diagnostic Checks           Verify data quality, handle unequal sample sizes, and confirm robustness.specifications.
-2.1_build_piacc_dataset	        6092	Clean PIAAC Canada dataset and construct survey design with BRR weights.
-2.2_weighted_regression_table	6092	Run weighted regressions for gender gap by education and age.
-2.3_weighted_cdf_plots	        6092	Plot weighted CDFs for numeracy performance, usage, and self-promotion gaps.
-2.4_gap_by_edu_age	        6092	Plot predicted gender gap by education levels and age groups.
-3.1_validate_replication_models	123	Run replication regressions to validate PIAAC results using original experiment data.
-3.2_coeff_comparison_table      123	Present female, age, and education coefficients across multiple model specifications.
-3.3_gap_vs_education_continuous	123	Visualize interaction of gender and continuous education on self-promotion gap.
-A1_sensitivity_edu_split	123	Examine how gender gap changes across different education cutpoints in sensitivity analysis.
-A2.1-A2.2_Heterogeneity Analysis 
+### 1. Original Experimental Data (Replication)
+- **Source**: Harvard Dataverse — Exley & Kessler (2022)
+- **Content**: Experimental measures of performance, self-evaluation, and promotion decisions
+- **Access**: Open access
+- **Format**: `.dta`
 
-Reproducing Results:
-Place all datasets in the /data folder.
-Run the R script code chunks in the /team_9_code.rmd in the following order:
-replication_analysis
-run the diagnostics_checks 
-extension1_piaac_dataset
-extension2_edu_age_analysis
-Heterogeneity Analysis _ Original paper (optional)
+These data are used to replicate the paper’s main empirical results and validate consistency with the published findings.
 
-Figures and tables will be automatically saved in the /figures folder.
-Key outputs include:
-figure1_*.png – Replication CDF plots
-table2_panelA_result.html / .tex – Replication regression tables
-fig_cdf_*.png – Weighted PIAAC plots
-fig_gap_by_*.png – Self-promotion gap by education/age
-models_piacc_gender_gap_brr.rds – Saved PIAAC regression models
+### 2. PIAAC Canada (Extension)
+- **Source**: OECD Programme for the International Assessment of Adult Competencies (PIAAC), Cycle 1 — Canada
+- **Content**: Standardized numeracy performance, self-reported skill use, education, age, and occupation
+- **Access**: Public microdata (user agreement required)
+- **Format**: `.csv`
 
+These data are used to examine whether self-promotion patterns observed in experimental settings generalize to working adults in real-world contexts.
 
-Notes:
-All analyses are reproducible using the specified seeds.
-Weighted analyses use BRR survey weights for PIAAC data.
+## Reproducibility Notes
+- All data cleaning, variable construction, and modeling steps are implemented in the provided R scripts.
+- Survey-weighted analyses for PIAAC use Balanced Repeated Replication (BRR) weights to ensure valid population inference.
+- Random seeds are fixed to guarantee reproducibility of all reported results.
 
-
-
+For instructions on obtaining the datasets and reproducing the analysis, please refer to the main `README.md`.
